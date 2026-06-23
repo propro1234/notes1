@@ -12,35 +12,30 @@ A lightweight JavaScript note-taking application for organizing and managing you
 
 ## Installation
 
-```bash
-git clone https://github.com/propro1234/notes.git
-cd notes
-npm install
-```
+no need to install
 
 ## Usage
-
-```bash
-npm start
-```
-
-This will start the development server. Open your browser and navigate to `http://localhost:3000` to access the application.
 
 ## Project Structure
 
 ```
-notes/
-├── src/
-├── public/
-├── package.json
-└── README.md
+└── notes/
+    ├── static/
+    │   ├── css/
+    │   │   └── style.css
+    │   └── js/
+    │       └── script.js
+    ├── templates/
+    │   └── files.html
+    ├── app.py
+    ├── redme.md
+    └── requirements.txt
 ```
 
 ## Technologies Used
 
-- **JavaScript** - Core language
-- **Node.js** - Runtime environment
-- **npm** - Package manager
+- **Python3** - Core language
+- **Flask** - Runtime environment
 
 ## Contributing
 
