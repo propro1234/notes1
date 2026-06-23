@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Folder Contents</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css" integrity="sha512-tze+o/xG0w3yxxE8xe32piisVvI/LfcEuf6LW7lFLUxhio2SfFQ9mQ0TqB0avvonmxUXT7/l8+fnWkR03u85fQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js" integrity="sha512-r/1hgDCXmxicFJ66QCjMCFl0dEhTBu7kYqoef3OrdHbqrnyhp1V/GhyWQg8Gto8412MUqU8AbMSpc5TLbRURhQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- Add essential styles to overlap the invisible text layer perfectly over the canvas -->
+    <style>
+        .pdf-page-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .textLayer {
+            position: absolute;
+            text-align: start;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            opacity: 1;
+            line-height: 1.0;
+        }
+        /* Make text nodes completely transparent but naturally selectable on mobile touchscreen long-press */
+        .textLayer > span {
+            color: transparent;
+            position: absolute;
+            white-space: pre;
+            cursor: text;
+            transform-origin: 0% 0%;
+            user-select: text !important;
+            -webkit-user-select: text !important;
+        }
+        /* Mobile selection highlight color style override */
+        .textLayer ::selection {
+            background: rgba(0, 0, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Files in {{ contentDetails.repo }}</h1>
+    {% for content in contentDetails %}
+        
+        <!-- Changed ID to Class to prevent breaking document loop selection queries -->
+        <div class="divContent" style="border-bottom: 1px solid #ccc; margin-bottom: 20px;" link="{{ content.dlink }}">
+            <h3>{{ content.name }}</h3>
+            
+            {% if content.ext == "pdf" %}
+                <!-- A target container where JavaScript will safely inject the canvas and text overlay packages -->
+                <!-- <div class="pdf-render-target"></div> -->
+
+                <iframe src="https://docs.google.com/viewer?url={{ content.dlink }}&embedded=true" style="width:100%; height:80%;" frameborder="0"></iframe>
+
+            {% else %}
+                <!-- <img src="{{ content.url }}" alt="Description of the image"> -->
+                <img style="width:100%" src="{{ content.dlink }}" alt="Description of the image">
+            {% endif %}
+            
+        </div>
+  
+    {% endfor %}
+
+    <!-- Ensure PDF.js core distribution CDN script maps securely -->
+    <!-- <script src="https://cloudflare.com"></script> -->
+    <!-- <script src="{{ url_for('static', filename='js/script.js') }}"></script> -->
+</body>
+</html>

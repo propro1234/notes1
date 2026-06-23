@@ -1,0 +1,29 @@
+.pdf-container {
+  position: relative;
+}
+
+/* Position text directly over canvas */
+.textLayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 1;
+  line-height: 1.0;
+}
+
+/* Make actual text elements invisible but selectable */
+.textLayer > span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+/* Custom highlight styling when user drags mouse */
+.textLayer ::selection {
+  background: rgba(0, 0, 255, 0.3);
+}

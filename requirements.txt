@@ -1,0 +1,5 @@
+Flask
+requests
+gunicorn
+PyGithub
+aiohttp>=3.9.0
